@@ -3,7 +3,7 @@ import "server-only";
 import { createHash } from "node:crypto";
 
 // The retail API (locally: http://127.0.0.1:8090 in .env.local).
-const API_URL = (process.env.API_URL ?? "").replace(/\/+$/, "");
+const API_URL = (process.env.API_URL ?? "https://retail-api.pkapparel.com").replace(/\/+$/, "");
 const CLIENT_KEY = secret(process.env.API_CLIENT_KEY);
 
 /**

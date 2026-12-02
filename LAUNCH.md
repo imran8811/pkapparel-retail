@@ -66,8 +66,10 @@ Two projects work together. Each has its own README with the details:
 
 ## 3. The website on Vercel
 
+Do this once the API answers (the last check of step 2): building the website reads the shop's data from the API.
+
 - [ ] *Add New → Project*: import the `pkapparel-retail` repository (Vercel detects Next.js).
-- [ ] *Settings → Environment Variables* (Production):
+- [ ] Before clicking *Deploy*, open *Environment Variables* on that same screen and add:
 
   | Name | Value |
   |---|---|
@@ -75,9 +77,10 @@ Two projects work together. Each has its own README with the details:
   | `API_CLIENT_KEY` | the same secret as `CLIENT_KEY` in the API's `.env` |
   | `NEXT_PUBLIC_SITE_URL` | `https://retail.pkapparel.com` |
   | `SITE_INDEXABLE` | `false` for now (step 6 changes it) |
-  | `NEXT_PUBLIC_GA_ID` | leave empty for now (step 6) |
 
-- [ ] Deploy.
+  Leave out `NEXT_PUBLIC_GA_ID` for now (step 6).
+- [ ] Deploy. If it ran without the variables (the log says "API_URL is not set"), add them under *Settings →
+      Environment Variables*, then *Deployments → ⋯ → Redeploy*: changed variables only reach new deployments.
 - [ ] *Settings → Domains*: add `retail.pkapparel.com`. At the DNS host of pkapparel.com (often cPanel's *Zone
       Editor*), add the record Vercel shows, usually a `CNAME` from `retail` to `cname.vercel-dns.com`. Wait until
       Vercel shows the domain as valid.
