@@ -1,6 +1,6 @@
 # PK Apparel retail shop
 
-retail.pkapparel.com: the online shop for customers in Pakistan, their accounts and cart, and the staff admin panel.
+www.retail.pkapparel.com: the online shop for customers in Pakistan, their accounts and cart, and the staff admin panel.
 It is built with Next.js 16.4 (App Router, TypeScript, Tailwind CSS v4, shadcn/ui) with Cache Components.
 
 It is a project of its own. **All data comes from the retail API** (the `pkapparel-retail-apis` repository). It shares nothing with the wholesale website or its API.

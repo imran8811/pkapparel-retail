@@ -4,7 +4,7 @@ import type { NextConfig } from "next";
 const apiUrl = process.env.API_URL ? new URL(process.env.API_URL) : null;
 
 /** The live site runs on HTTPS; local copies (http://localhost) must not be pushed to HTTPS. */
-const https = (process.env.NEXT_PUBLIC_SITE_URL || "https://retail.pkapparel.com").startsWith("https://");
+const https = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.retail.pkapparel.com").startsWith("https://");
 
 /** Google Analytics 4 (owner decision 2026-12-02), when its measurement ID is set: its addresses join the policy. */
 const analytics = /^G-[A-Z0-9]+$/.test(process.env.NEXT_PUBLIC_GA_ID ?? "");
@@ -45,7 +45,7 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       // Product photos live in the API's public/uploads. Serving them through this domain keeps image addresses on
-      // retail.pkapparel.com. Before the pages, so the [department] page never answers these addresses.
+      // www.retail.pkapparel.com. Before the pages, so the [department] page never answers these addresses.
       beforeFiles: apiUrl ? [{ source: "/uploads/:path*", destination: `${apiUrl.origin}/uploads/:path*` }] : [],
       afterFiles: [],
       fallback: [],

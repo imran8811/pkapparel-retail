@@ -1,4 +1,4 @@
-# Launching retail.pkapparel.com
+# Launching www.retail.pkapparel.com
 
 Everything needed to put the shop online, set it up and open it, in order. It takes an afternoon. Steps 1–3 need someone
 comfortable with cPanel, Vercel and DNS; steps 4–6 are done in the shop's own admin.
@@ -6,7 +6,7 @@ comfortable with cPanel, Vercel and DNS; steps 4–6 are done in the shop's own 
 Two projects work together. Each has its own README with the details:
 
 - **The API** (`pkapparel-retail-apis`): PHP and MySQL on the cPanel hosting, at `https://retail-api.pkapparel.com`.
-- **The website** (`pkapparel-retail`, this repository): Next.js on Vercel, at `https://retail.pkapparel.com`. The shop's
+- **The website** (`pkapparel-retail`, this repository): Next.js on Vercel, at `https://www.retail.pkapparel.com`. The shop's
   admin is at `/admin` on the same site.
 
 ## 1. Put the code on GitHub
@@ -46,7 +46,7 @@ Two projects work together. Each has its own README with the details:
 
 - [ ] Copy `.env.example` to `.env` on the hosting (in *File Manager*) and fill it in:
   - `APP_ENV=production`, `APP_DEBUG=false`
-  - `WEB_URL=https://retail.pkapparel.com`
+  - `WEB_URL=https://www.retail.pkapparel.com`
   - `CLIENT_KEY`: a long random secret, e.g. from `php -r "echo bin2hex(random_bytes(32));"`. The website gets the same
     value in step 3. Keep it somewhere safe.
   - `DB_NAME`, `DB_USER`, `DB_PASSWORD`: from the database step, with the account prefix.
@@ -75,20 +75,20 @@ Do this once the API answers (the last check of step 2): building the website re
   |---|---|
   | `API_URL` | `https://retail-api.pkapparel.com` |
   | `API_CLIENT_KEY` | the same secret as `CLIENT_KEY` in the API's `.env` |
-  | `NEXT_PUBLIC_SITE_URL` | `https://retail.pkapparel.com` |
+  | `NEXT_PUBLIC_SITE_URL` | `https://www.retail.pkapparel.com` |
   | `SITE_INDEXABLE` | `false` for now (step 6 changes it) |
 
   Leave out `NEXT_PUBLIC_GA_ID` for now (step 6).
 - [ ] Deploy. If it ran without the variables (the log says "API_URL is not set"), add them under *Settings →
       Environment Variables*, then *Deployments → ⋯ → Redeploy*: changed variables only reach new deployments.
-- [ ] *Settings → Domains*: add `retail.pkapparel.com`. At the DNS host of pkapparel.com (often cPanel's *Zone
-      Editor*), add the record Vercel shows, usually a `CNAME` from `retail` to `cname.vercel-dns.com`. Wait until
-      Vercel shows the domain as valid.
-- [ ] Open `https://retail.pkapparel.com`: the home page shows (without products for now).
+- [ ] *Settings → Domains*: add `www.retail.pkapparel.com`, the shop's address, and `retail.pkapparel.com` redirecting
+      to it. At the DNS host of pkapparel.com (often cPanel's *Zone Editor*), add the records Vercel shows for both,
+      usually a `CNAME` to `cname.vercel-dns.com`. Wait until Vercel shows both as valid.
+- [ ] Open `https://www.retail.pkapparel.com`: the home page shows (without products for now).
 
 ## 4. Set up the shop (in the admin)
 
-At `https://retail.pkapparel.com/admin`, log in with the first staff account.
+At `https://www.retail.pkapparel.com/admin`, log in with the first staff account.
 
 - [ ] *My account*: change the password you were given.
 - [ ] *Company & delivery*:
@@ -120,10 +120,10 @@ The shop is live but hidden from Google until step 6. With your own email addres
 ## 6. Launch
 
 - [ ] Vercel: set `SITE_INDEXABLE=true`, then *Deployments → Redeploy*. Search engines may now index the shop.
-- [ ] [Google Search Console](https://search.google.com/search-console): add `https://retail.pkapparel.com` and submit
-      the sitemap `https://retail.pkapparel.com/sitemap.xml`.
+- [ ] [Google Search Console](https://search.google.com/search-console): add `https://www.retail.pkapparel.com` and submit
+      the sitemap `https://www.retail.pkapparel.com/sitemap.xml`.
 - [ ] [Google Analytics](https://analytics.google.com): create a GA4 property (or a new web stream) for
-      `https://retail.pkapparel.com`, put its measurement ID (`G-…`) in Vercel as `NEXT_PUBLIC_GA_ID`, and redeploy.
+      `https://www.retail.pkapparel.com`, put its measurement ID (`G-…`) in Vercel as `NEXT_PUBLIC_GA_ID`, and redeploy.
       The *Realtime* report then shows visitors.
 - [ ] Tell your customers!
 

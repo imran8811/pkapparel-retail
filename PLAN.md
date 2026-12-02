@@ -1,7 +1,8 @@
 # PK Apparel retail shop: plan
 
 An online shop selling PK Apparel's products piece by piece to customers in Pakistan. It is a project of its own:
-it shares no database, API, accounts or links with the wholesale website (pkapparel.com) or its API.
+it shares no database, API or accounts with the wholesale website (pkapparel.com) or its API. The one link: pkapparel.com
+sends visitors from Pakistan to this shop (decision 28).
 
 Last updated 2026-12-02.
 
@@ -10,8 +11,8 @@ Last updated 2026-12-02.
 | # | Topic | Decision |
 |---|---|---|
 | 1 | Customers | Pakistan only. Prices in Pakistani rupees (PKR). |
-| 2 | Address | `retail.pkapparel.com` |
-| 2b | Admin address | `retail.pkapparel.com/admin`, in the same website |
+| 2 | Address | `www.retail.pkapparel.com` (owner, 2026-12-02); `retail.pkapparel.com` redirects to it |
+| 2b | Admin address | `www.retail.pkapparel.com/admin`, in the same website |
 | 3 | Brand | PK Apparel: the same name, logo and look as pkapparel.com |
 | 4 | Projects | Two folders, each its own GitHub repository and deployment: `pkapparel-retail` (website, Vercel) and `pkapparel-retail-apis` (API) |
 | 5 | Hosting | The API runs on the same hosting as the wholesale API, with its own database |
@@ -37,7 +38,7 @@ Last updated 2026-12-02.
 | 27 | Policy texts | Drafted by Claude, standard and professional: privacy, terms, delivery, returns and refunds, questions and answers, contact. They read the shop's own settings (company, contact, delivery charge), so they stay in step with the admin. |
 | 24 | Staff roles | None: every staff account is an administrator and can use everything |
 | 25 | Reports | "All necessary reports": for the last 7, 30 or 90 days, orders, their value and average, delivered orders and the cash collected, cancelled and undelivered orders, refunds; orders by day, best sellers, cities, sizes running low. The admin's dashboard shows what is waiting. |
-| 28 | Links | Nothing in any other project links to this shop, and this shop does not call any other project |
+| 28 | Links | The wholesale website sends visitors from Pakistan to this shop's home page (owner, 2026-12-02; until then Pakistan saw its "Not available" page). Otherwise nothing in another project links to this shop, and this shop does not call any other project. |
 | 29 | Timeline | Launch as soon as the shop is complete: the owner deploys it (see `LAUNCH.md`), adds the products and opens it. |
 | 30 | Starting code | Proven pieces of the wholesale code are copied once, only where needed, and then change independently. Nothing is shared or linked. |
 | 31 | API address | `retail-api.pkapparel.com` |
@@ -59,7 +60,7 @@ Starting categories: Jeans pants, Denim jackets, Jeans shorts, Cargo trousers, C
 Customer's browser
       │
       ▼
-retail.pkapparel.com             Next.js website on Vercel (pkapparel-retail)
+www.retail.pkapparel.com         Next.js website on Vercel (pkapparel-retail)
   shop, /account, /admin         Calls the API only from its server, with a secret client key
       │
       ▼
@@ -77,7 +78,7 @@ MySQL                            The retail database, separate from the wholesal
 
 ## What the shop will do
 
-### Shop (retail.pkapparel.com)
+### Shop (www.retail.pkapparel.com)
 - Home: banners, new arrivals, featured items, departments and categories
 - Department and category pages: filters by size in stock and by fit, sorted by newest or by price. A colour filter is not built: colours are named freely (“Mid blue”, “Ice blue”), so it would need colour groups first.
 - Product page: photos per colour, size picker showing what is in stock, size guide, details, reviews
@@ -93,7 +94,7 @@ MySQL                            The retail database, separate from the wholesal
 - Cancel an order until it is packed; ask to return pieces within 7 days of delivery
 - Wishlist, and reviews of delivered orders
 
-### Staff admin (`retail.pkapparel.com/admin`)
+### Staff admin (`www.retail.pkapparel.com/admin`)
 - **Dashboard:** orders and returns waiting (sales and low stock are in the reports)
 - **Orders:** status steps, a printed invoice for the parcel, courier and tracking number, cancellations, returns, refunds, notes
 - **Products:** product → colours → sizes (each size of a colour has its own stock), photos, one price (sale prices: question 22)
@@ -141,12 +142,12 @@ Each phase ends with something that can be tried locally.
 2. **Hosting (cPanel):**
    - the subdomain `retail-api.pkapparel.com`, with its document root set to the API's `public/` folder
    - a new MySQL database and user for the retail shop
-3. **Vercel:** a new project from the `pkapparel-retail` repository, with the domain `retail.pkapparel.com`.
-4. **DNS:** `retail.pkapparel.com` pointing at Vercel, and `retail-api.pkapparel.com` at the hosting.
+3. **Vercel:** a new project from the `pkapparel-retail` repository, with the domain `www.retail.pkapparel.com`.
+4. **DNS:** `www.retail.pkapparel.com` and `retail.pkapparel.com` pointing at Vercel, and `retail-api.pkapparel.com` at the hosting.
 5. **Email:** create the mailbox `order@pkapparel.com` in cPanel (*Email Accounts*), and put its password in the API's `.env` (`MAIL_PASSWORD`) when the API is set up on the hosting.
 6. **Cron job:** when the API is on the hosting, add `php bin/cron.php` under cPanel → *Cron Jobs*, every 15 minutes (the API's README has the line). It sends newsletters and back-in-stock emails, and does the daily clean-ups.
 7. **Hourly email limit:** ask the hosting how many emails an hour the domain may send, and set *Emails an hour* under Admin → Newsletter well below it (100 to start): order emails count towards the same limit.
-8. **Google Analytics:** create a GA4 property (or a new web stream) for retail.pkapparel.com, and put its measurement ID (`G-…`) in Vercel as `NEXT_PUBLIC_GA_ID`.
+8. **Google Analytics:** create a GA4 property (or a new web stream) for www.retail.pkapparel.com, and put its measurement ID (`G-…`) in Vercel as `NEXT_PUBLIC_GA_ID`.
 
 ## Risks
 
