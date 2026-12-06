@@ -6,9 +6,12 @@ import { Container } from "@/components/layout/container";
 import { MainNav } from "@/components/layout/main-nav";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { Button } from "@/components/ui/button";
-import type { ShopSections } from "@/lib/shop";
+import { STOCK_LINK, type ShopSections } from "@/lib/shop";
 
-/** Sticky header: logo, the departments with their categories, search, the account and the cart. */
+/**
+ * Sticky header: logo and the departments with their categories on the left; on the right the link to the stock
+ * website, search, the account and the cart (on phones too, with the menu button).
+ */
 export function SiteHeader({ sections }: { sections: ShopSections }) {
   const departments = sections.departments.filter((department) => department.product_count > 0);
 
@@ -18,6 +21,11 @@ export function SiteHeader({ sections }: { sections: ShopSections }) {
         <Logo markClassName="h-9" />
         <MainNav departments={departments} className="ml-6 hidden md:flex" />
         <div className="ml-auto flex items-center gap-1">
+          <Button asChild variant="ghost" className="h-10 px-2 text-[15px] text-foreground/80 hover:text-foreground sm:px-3">
+            <a href={STOCK_LINK.href} title={STOCK_LINK.description}>
+              {STOCK_LINK.label}
+            </a>
+          </Button>
           <Button asChild variant="ghost" size="icon" aria-label="Search">
             <Link href="/search">
               <SearchIcon className="size-5" />
