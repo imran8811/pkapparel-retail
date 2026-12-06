@@ -39,7 +39,7 @@ Two projects work together. Each has its own README with the details:
 
 - [ ] *MySQL Databases*: create a database and a user (cPanel adds your account name in front, e.g. `account_retail`),
       and add the user to the database with **all privileges**.
-- [ ] *Email Accounts*: create the mailbox **order@pkapparel.com**. Its server and port are under *Connect Devices*
+- [ ] *Email Accounts*: create the mailbox **retail@pkapparel.com**. Its server and port are under *Connect Devices*
       (Secure SSL/TLS settings).
 
 **`.env`**
@@ -50,7 +50,7 @@ Two projects work together. Each has its own README with the details:
   - `CLIENT_KEY`: a long random secret, e.g. from `php -r "echo bin2hex(random_bytes(32));"`. The website gets the same
     value in step 3. Keep it somewhere safe.
   - `DB_NAME`, `DB_USER`, `DB_PASSWORD`: from the database step, with the account prefix.
-  - `MAIL_HOST`, `MAIL_PORT`, `MAIL_ENCRYPTION` from *Connect Devices*, `MAIL_USERNAME=order@pkapparel.com` and the
+  - `MAIL_HOST`, `MAIL_PORT`, `MAIL_ENCRYPTION` from *Connect Devices*, `MAIL_USERNAME=retail@pkapparel.com` and the
     mailbox's password in `MAIL_PASSWORD`.
 
 **Tables, the first staff account, the cron job**
@@ -108,7 +108,7 @@ At `https://www.retail.pkapparel.com/admin`, log in with the first staff account
 The shop is live but hidden from Google until step 6. With your own email address and phone number:
 
 - [ ] Place an order as a guest. The confirmation email arrives in your inbox (not in spam), and the shop's notice
-      arrives at order@pkapparel.com. If emails do not arrive, check `MAIL_*` in the API's `.env` and
+      arrives at retail@pkapparel.com. If emails do not arrive, check `MAIL_*` in the API's `.env` and
       `storage/logs/api-<date>.log` on the hosting.
 - [ ] Create an account, confirm your email, log in, and place a second order with a saved address.
 - [ ] In the admin: mark the first order packed, shipped (with a tracking number) and delivered, and print its invoice.

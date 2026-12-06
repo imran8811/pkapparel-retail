@@ -6,9 +6,9 @@ import { Menu } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { categoryUrl, departmentUrl, type ShopDepartment } from "@/lib/shop";
+import { categoryUrl, departmentUrl, STOCK_LINK, type ShopDepartment } from "@/lib/shop";
 
-/** Slide-in menu for phones: each department with its categories. */
+/** Slide-in menu for phones: each department with its categories, search, and the link to the stock website. */
 export function MobileNav({ departments, className }: { departments: ShopDepartment[]; className?: string }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
@@ -50,6 +50,10 @@ export function MobileNav({ departments, className }: { departments: ShopDepartm
           <Link href="/search" onClick={close} className="text-base font-medium">
             Search
           </Link>
+          <a href={STOCK_LINK.href} onClick={close} className="-mt-4 text-base font-medium">
+            {STOCK_LINK.label}
+            <span className="block text-sm font-normal text-muted-foreground">{STOCK_LINK.description}</span>
+          </a>
         </nav>
       </SheetContent>
     </Sheet>

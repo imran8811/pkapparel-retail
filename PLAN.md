@@ -4,7 +4,7 @@ An online shop selling PK Apparel's products piece by piece to customers in Paki
 it shares no database, API or accounts with the wholesale website (pkapparel.com) or its API. The one link: pkapparel.com
 sends visitors from Pakistan to this shop (decision 28).
 
-Last updated 2026-12-02.
+Last updated 2026-12-06.
 
 ## Decisions
 
@@ -42,7 +42,7 @@ Last updated 2026-12-02.
 | 29 | Timeline | Launch as soon as the shop is complete: the owner deploys it (see `LAUNCH.md`), adds the products and opens it. |
 | 30 | Starting code | Proven pieces of the wholesale code are copied once, only where needed, and then change independently. Nothing is shared or linked. |
 | 31 | API address | `retail-api.pkapparel.com` |
-| 32 | Emails and contact | The shop's emails come from `order@pkapparel.com`. Customers contact the wholesale website's phone and WhatsApp number (+92 3 000-911-000) and `order@pkapparel.com`; staff can change both under Company & delivery. |
+| 32 | Emails and contact | The shop's emails come from its own mailbox, `retail@pkapparel.com` (owner, 2026-12-06; `order@pkapparel.com` before). Customers contact the wholesale website's phone and WhatsApp number (+92 3 000-911-000) and `retail@pkapparel.com`; staff can change both under Company & delivery. |
 | 33 | Hosting location | Not a concern (cPanel hosting) |
 | 34 | Home page texts | Kept as they are (“Made in our own factory in Lahore”, “Everyday clothing for men and women, delivered across Pakistan.”); banners replace them when staff add some. |
 | 35 | Guest orders | Guests can order. They give an email address, so the order confirmation reaches them (the answer did not say; email is the only channel, question 21). |
@@ -144,7 +144,7 @@ Each phase ends with something that can be tried locally.
    - a new MySQL database and user for the retail shop
 3. **Vercel:** a new project from the `pkapparel-retail` repository, with the domain `www.retail.pkapparel.com`.
 4. **DNS:** `www.retail.pkapparel.com` and `retail.pkapparel.com` pointing at Vercel, and `retail-api.pkapparel.com` at the hosting.
-5. **Email:** create the mailbox `order@pkapparel.com` in cPanel (*Email Accounts*), and put its password in the API's `.env` (`MAIL_PASSWORD`) when the API is set up on the hosting.
+5. **Email:** create the mailbox `retail@pkapparel.com` in cPanel (*Email Accounts*), and put its password in the API's `.env` (`MAIL_PASSWORD`) when the API is set up on the hosting.
 6. **Cron job:** when the API is on the hosting, add `php bin/cron.php` under cPanel → *Cron Jobs*, every 15 minutes (the API's README has the line). It sends newsletters and back-in-stock emails, and does the daily clean-ups.
 7. **Hourly email limit:** ask the hosting how many emails an hour the domain may send, and set *Emails an hour* under Admin → Newsletter well below it (100 to start): order emails count towards the same limit.
 8. **Google Analytics:** create a GA4 property (or a new web stream) for www.retail.pkapparel.com, and put its measurement ID (`G-…`) in Vercel as `NEXT_PUBLIC_GA_ID`.
@@ -155,7 +155,7 @@ Each phase ends with something that can be tried locally.
 2. **Product texts.** If wholesale product descriptions are pasted into the retail shop word for word, Google may treat the pages as duplicates and rank only one of them. Retail texts should be written for retail customers.
 3. **Cash on delivery without a confirmation call** (owner decision 2026-12-02) is the most common source of fake orders and returned parcels, and the courier charges both ways. If returns become a problem, a confirmation step or a maximum order value can be added.
 4. **Tax.** The owner decided on no tax (2026-12-02): prices are final and invoices show none.
-5. **Newsletters from the order mailbox** (owner decision 2026-12-02): bulk mail from order@pkapparel.com can make mail providers filter the shop's mail, order emails included. The shop only sends to confirmed subscribers, in small hourly batches, with one-click unsubscribe. After the first newsletters, check that order emails still reach Gmail inboxes; if not, newsletters can move to a newsletter service.
+5. **Newsletters from the shop's mailbox** (owner decision 2026-12-02): bulk mail from retail@pkapparel.com can make mail providers filter the shop's mail, order emails included. The shop only sends to confirmed subscribers, in small hourly batches, with one-click unsubscribe. After the first newsletters, check that order emails still reach Gmail inboxes; if not, newsletters can move to a newsletter service.
 
 ## Open questions
 

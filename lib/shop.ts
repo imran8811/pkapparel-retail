@@ -5,6 +5,12 @@ import { inSentence } from "@/lib/format";
 export type ProductImage = { path: string; alt: string; width: number; height: number };
 
 /**
+ * The stock website: jeans in stock sold by set to shops, a project of its own (owner decision 2026-12-04), linked from
+ * the header.
+ */
+export const STOCK_LINK = { href: "https://www.stock.pkapparel.com", label: "Stock", description: "Jeans in stock for shops, sold by set" } as const;
+
+/**
  * The departments in staff order (Admin → Categories), each with the categories that have products in it. A
  * department's page is /{department}, a category's /{department}/{category}.
  */

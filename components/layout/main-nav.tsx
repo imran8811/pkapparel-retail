@@ -7,12 +7,14 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
-import { categoryUrl, departmentUrl, type ShopDepartment } from "@/lib/shop";
+import { categoryUrl, departmentUrl, STOCK_LINK, type ShopDepartment } from "@/lib/shop";
+import { cn } from "@/lib/utils";
 
 const triggerClass = "bg-transparent text-[15px] text-foreground/80 hover:text-foreground data-open:text-foreground";
 
-/** Desktop menu: each department with products opens a list of its categories. */
+/** Desktop menu: each department with products opens a list of its categories; then the link to the stock website. */
 export function MainNav({ departments, className }: { departments: ShopDepartment[]; className?: string }) {
   return (
     <NavigationMenu className={className}>
@@ -40,6 +42,13 @@ export function MainNav({ departments, className }: { departments: ShopDepartmen
             </NavigationMenuContent>
           </NavigationMenuItem>
         ))}
+        <NavigationMenuItem>
+          <NavigationMenuLink asChild className={cn(navigationMenuTriggerStyle(), triggerClass)}>
+            <a href={STOCK_LINK.href} title={STOCK_LINK.description}>
+              {STOCK_LINK.label}
+            </a>
+          </NavigationMenuLink>
+        </NavigationMenuItem>
       </NavigationMenuList>
     </NavigationMenu>
   );
